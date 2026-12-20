@@ -4,7 +4,7 @@
   "codeowners": [],
   "config_flow": true,
   "dependencies": [],
-  "documentation": "https://home-assistant.io",
+  "documentation": "https://github.com/bieskholodov/asus_pn41_ec",
   "integration_type": "device",
   "iot_class": "local_polling",
   "requirements": [],
