@@ -91,16 +91,21 @@ def _find_coretemp_dir() -> str | None:
     return None
 
 
-def _read_hwmon0_temp1() -> float | None:
-    """Read temperature from /sys/class/hwmon/hwmon0/temp1_input."""
-    path = "/sys/class/hwmon/hwmon0/temp1_input"
-    try:
-        with open(path, "r", encoding="utf-8") as f:
-            raw = int(f.read().strip())
-        return round(raw / 1000.0, 1)
-    except (OSError, ValueError) as err:
-        _LOGGER.debug("Unable to read %s: %s", path, err)
-        return None
+def _read_acpitz_temperature() -> float | None:
+    """Read the ACPI thermal-zone temperature without assuming hwmon numbering."""
+    for name_path in sorted(glob.glob("/sys/class/hwmon/hwmon*/name")):
+        try:
+            with open(name_path, "r", encoding="utf-8") as f:
+                if f.read().strip() != "acpitz":
+                    continue
+            path = os.path.join(os.path.dirname(name_path), "temp1_input")
+            with open(path, "r", encoding="utf-8") as f:
+                raw = int(f.read().strip())
+            return round(raw / 1000.0, 1)
+        except (OSError, ValueError) as err:
+            _LOGGER.debug("Unable to read ACPI thermal-zone temperature: %s", err)
+            continue
+    return None
 
 
 def _read_coretemp(hwmon_dir: str | None) -> dict[str, float]:
@@ -152,7 +157,7 @@ class AsusPn41Coordinator(DataUpdateCoordinator[dict[str, Any]]):
     def _poll_hardware(self) -> dict[str, Any]:
         """Synchronous hardware polling executed in executor."""
         data: dict[str, Any] = _read_coretemp(self._hwmon_dir)
-        data["hwmon0_temp1"] = _read_hwmon0_temp1()
+        data["hwmon0_temp1"] = _read_acpitz_temperature()
 
         if self.enable_ec:
             fan_rpm, ec_temp = _read_ec_registers()
