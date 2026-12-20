@@ -1,0 +1,39 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "ASUS Mini PC PN41",
+        "description": "Настройка интервала опроса и чтения регистров Embedded Controller (/dev/port).",
+        "data": {
+          "scan_interval": "Интервал обновления (секунды)",
+          "enable_ec": "Читать обороты вентилятора и температуру из EC (/dev/port)"
+        }
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Интеграция уже настроена."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Параметры ASUS Mini PC PN41",
+        "data": {
+          "scan_interval": "Интервал обновления (секунды)",
+          "enable_ec": "Читать обороты вентилятора и температуру из EC (/dev/port)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "fan_rpm": { "name": "Скорость вентилятора" },
+      "cpu_pkg": { "name": "Температура CPU" },
+      "ec_temp": { "name": "Температура EC" },
+      "core_0": { "name": "Температура Ядра 0" },
+      "core_1": { "name": "Температура Ядра 1" },
+      "core_2": { "name": "Температура Ядра 2" },
+      "core_3": { "name": "Температура Ядра 3" }
+    }
+  }
+}
