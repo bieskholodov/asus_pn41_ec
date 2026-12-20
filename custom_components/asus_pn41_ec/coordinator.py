@@ -91,6 +91,18 @@ def _find_coretemp_dir() -> str | None:
     return None
 
 
+def _read_hwmon0_temp1() -> float | None:
+    """Read temperature from /sys/class/hwmon/hwmon0/temp1_input."""
+    path = "/sys/class/hwmon/hwmon0/temp1_input"
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            raw = int(f.read().strip())
+        return round(raw / 1000.0, 1)
+    except (OSError, ValueError) as err:
+        _LOGGER.debug("Unable to read %s: %s", path, err)
+        return None
+
+
 def _read_coretemp(hwmon_dir: str | None) -> dict[str, float]:
     """Read package and per-core temperatures from coretemp."""
     temps: dict[str, float] = {}
@@ -140,6 +152,7 @@ class AsusPn41Coordinator(DataUpdateCoordinator[dict[str, Any]]):
     def _poll_hardware(self) -> dict[str, Any]:
         """Synchronous hardware polling executed in executor."""
         data: dict[str, Any] = _read_coretemp(self._hwmon_dir)
+        data["hwmon0_temp1"] = _read_hwmon0_temp1()
 
         if self.enable_ec:
             fan_rpm, ec_temp = _read_ec_registers()
