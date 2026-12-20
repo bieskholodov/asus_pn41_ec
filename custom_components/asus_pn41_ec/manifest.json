@@ -1,0 +1,12 @@
+{
+  "domain": "asus_pn41_ec",
+  "name": "ASUS PN41 EC & Thermal Monitor",
+  "codeowners": [],
+  "config_flow": true,
+  "dependencies": [],
+  "documentation": "https://home-assistant.io",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "requirements": [],
+  "version": "1.0.0"
+}
