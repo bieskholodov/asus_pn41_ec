@@ -30,6 +30,7 @@
       "fan_rpm": { "name": "Fan Speed" },
       "cpu_pkg": { "name": "CPU Temperature" },
       "ec_temp": { "name": "EC Temperature" },
+      "hwmon0_temp1": { "name": "hwmon0 Temperature (temp1_input)" },
       "core_0": { "name": "Core 0 Temperature" },
       "core_1": { "name": "Core 1 Temperature" },
       "core_2": { "name": "Core 2 Temperature" },
