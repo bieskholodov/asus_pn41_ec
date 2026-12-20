@@ -1,0 +1,39 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "ASUS Mini PC PN41",
+        "description": "Configure polling interval and direct Embedded Controller (/dev/port) access.",
+        "data": {
+          "scan_interval": "Polling interval (seconds)",
+          "enable_ec": "Read fan RPM and temperature from EC (/dev/port)"
+        }
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "ASUS Mini PC PN41 Settings",
+        "data": {
+          "scan_interval": "Polling interval (seconds)",
+          "enable_ec": "Read fan RPM and temperature from EC (/dev/port)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "fan_rpm": { "name": "Fan Speed" },
+      "cpu_pkg": { "name": "CPU Temperature" },
+      "ec_temp": { "name": "EC Temperature" },
+      "core_0": { "name": "Core 0 Temperature" },
+      "core_1": { "name": "Core 1 Temperature" },
+      "core_2": { "name": "Core 2 Temperature" },
+      "core_3": { "name": "Core 3 Temperature" }
+    }
+  }
+}
