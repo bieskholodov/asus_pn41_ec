@@ -47,6 +47,15 @@ SENSORS: tuple[AsusPn41SensorEntityDescription, ...] = (
         icon="mdi:cpu-64-bit",
     ),
     AsusPn41SensorEntityDescription(
+        key="hwmon0_temp1",
+        translation_key="hwmon0_temp1",
+        data_key="hwmon0_temp1",
+        device_class=SensorDeviceClass.TEMPERATURE,
+        native_unit_of_measurement=UnitOfTemperature.CELSIUS,
+        state_class=SensorStateClass.MEASUREMENT,
+        icon="mdi:thermometer",
+    ),
+    AsusPn41SensorEntityDescription(
         key="ec_temp",
         translation_key="ec_temp",
         data_key="ec_temp",
